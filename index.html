@@ -324,4 +324,14 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
     history.replaceState(null,'','#'+id);
   });
 });
-</script></body></html>
+</script>
+<script>
+document.querySelectorAll('.help-col details').forEach(function(d){
+  d.addEventListener('toggle',function(){
+    var col=d.parentElement, cols=[...document.querySelectorAll('.help-col')];
+    var idx=[...col.children].indexOf(d);
+    cols.forEach(function(c){ var o=c.children[idx]; if(o && o!==d) o.open=d.open; });
+  });
+});
+</script>
+</body></html>
