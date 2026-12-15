@@ -23,10 +23,18 @@ h2{scroll-margin-top:150px}
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:99;display:flex;align-items:center;gap:10px;background:#25d366;color:#fff;text-decoration:none;font-weight:800;font-size:19px;padding:15px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .wa-float .dot{width:28px;height:28px;border-radius:50%;background:#fff;color:#128c4a;display:grid;place-items:center;font-size:17px}
 @media(max-width:560px){h1{font-size:40px}.wa-float{right:14px;bottom:14px;padding:14px 18px}}
+
+.portals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 8px}
+.portal{display:block;text-decoration:none;text-align:center;background:var(--card);border:1.5px solid var(--gold);border-radius:16px;padding:16px 6px 13px;color:var(--ink)}
+.portal .gua{font-size:42px;line-height:1.1;color:var(--green)}
+.portal .gname{font-size:15px;color:var(--gold);font-weight:700;letter-spacing:2px}
+.portal .gsec{font-size:17px;font-weight:700;margin-top:3px}
+.portal:active{background:#f3ead2}
+.portal-links{text-align:center;margin:6px 0 4px;font-size:17px}
+.portal-links a{color:var(--green);font-weight:700;text-decoration:none;margin:0 10px}
+@media(max-width:560px){.portals{grid-template-columns:repeat(2,1fr)}.portal .gua{font-size:48px}.portal .gsec{font-size:18px}}
 </style></head><body><main id="top">
-<nav class="topnav" aria-label="分頁選單">
-<a href="#top">主頁</a><a href="#services">專業服務項目</a><a href="#cases">奇門案例感想</a><a href="#about">關於泓晧</a><a href="#career">職業發展</a><a href="#business">商業策略</a><a href="#legend">奇門遁甲之傳說</a><a href="#secret">奇門遁甲秘傳</a><a href="#course">恩師課程</a><a href="#social">社交媒體</a><a href="#booking">預約方式</a>
-</nav>
+
 <span class="tag">歡迎進入泓晧師傅嘅奇門遁甲多元維度空間</span>
 <h1>泓晧奇門遁甲</h1>
 <p class="lead">唔係淨係斷吉凶。<br>係幫你睇清而家嘅處境，搵返方向同安心。</p>
@@ -44,7 +52,7 @@ h2{scroll-margin-top:150px}
 <div class="card">討債時機</div><div class="card">訴訟策略</div><div class="card">升學規劃</div>
 </div>
 
-<h2 id="services">專業服務項目</h2>
+<div class="portals"><a class="portal" href="#services"><div class="gua">☰</div><div class="gname">乾卦</div><div class="gsec">專業服務</div></a><a class="portal" href="#about"><div class="gua">☷</div><div class="gname">坤卦</div><div class="gsec">關於泓晧</div></a><a class="portal" href="#career"><div class="gua">☳</div><div class="gname">震卦</div><div class="gsec">職業發展</div></a><a class="portal" href="#business"><div class="gua">☴</div><div class="gname">巽卦</div><div class="gsec">商業策略</div></a><a class="portal" href="#cases"><div class="gua">☲</div><div class="gname">離卦</div><div class="gsec">案例感想</div></a><a class="portal" href="#legend"><div class="gua">☵</div><div class="gname">坎卦</div><div class="gsec">奇門傳說</div></a><a class="portal" href="#secret"><div class="gua">☶</div><div class="gname">艮卦</div><div class="gsec">奇門秘傳</div></a><a class="portal" href="#booking"><div class="gua">☱</div><div class="gname">兌卦</div><div class="gsec">預約方式</div></a></div><div class="portal-links"><a href="#course">恩師課程</a>·<a href="#social">社交媒體</a></div><h2 id="services">專業服務項目</h2>
 <div class="card"><b>1. 奇門遁甲卜卦問事</b>
 <p>唔使問事人出生時辰八字，只透過問事時間點，便可起奇門卦預測問事結果；及後可透過本門承傳道家奇門催吉避凶之術，作出化解。</p>
 <ul>
