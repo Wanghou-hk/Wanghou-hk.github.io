@@ -31,6 +31,13 @@ footer{text-align:center;color:var(--muted);margin-top:56px;font-size:15px}
 .wa-float{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:50}
 .wa-float svg{width:32px;height:32px;fill:#fff}
 @media(max-width:700px){main{padding:14px 14px 100px}.portals{grid-template-columns:repeat(4,1fr)}h1 .sign-name{font-size:30px;letter-spacing:9px}h1 .sign-sub{font-size:17px;letter-spacing:8px}h2{font-size:23px}.card{padding:18px}}
+
+details.case{background:#fff;border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+details.case summary{cursor:pointer;list-style:none;background:var(--slate);color:#fff;font-weight:700;font-size:19px;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.case summary::-webkit-details-marker{display:none}
+details.case summary::after{content:"撳開睇 ▾";color:var(--orange);font-size:15px;white-space:nowrap}
+details.case[open] summary::after{content:"收起 ▴"}
+details.case .case-body{padding:6px 24px 18px}
 </style></head><body><main id="top"><div class="portals"><a class="portal" href="#services"><div class="gua">☰</div><div class="gname">乾卦</div><div class="gsec">專業服務</div></a><a class="portal" href="#about"><div class="gua">☷</div><div class="gname">坤卦</div><div class="gsec">關於泓晧</div></a><a class="portal" href="#career"><div class="gua">☳</div><div class="gname">震卦</div><div class="gsec">職業發展</div></a><a class="portal" href="#business"><div class="gua">☴</div><div class="gname">巽卦</div><div class="gsec">商業策略</div></a><a class="portal" href="#cases"><div class="gua">☲</div><div class="gname">離卦</div><div class="gsec">案例感想</div></a><a class="portal" href="#legend"><div class="gua">☵</div><div class="gname">坎卦</div><div class="gsec">奇門傳說</div></a><a class="portal" href="#secret"><div class="gua">☶</div><div class="gname">艮卦</div><div class="gsec">奇門秘傳</div></a><a class="portal" href="#booking"><div class="gua">☱</div><div class="gname">兌卦</div><div class="gsec">預約方式</div></a></div><div class="portal-links"><a href="#course">恩師課程</a>·<a href="#social">社交媒體</a></div>
 
 <span class="tag">歡迎進入泓晧師傅嘅奇門遁甲多元維度空間</span>
@@ -75,35 +82,25 @@ footer{text-align:center;color:var(--muted);margin-top:56px;font-size:15px}
 <h2 id="cases">奇門案例感想</h2>
 <p class="small">以下案例抄返自泓晧嘅案例分享，已經隱去個人資料。</p>
 
-<div class="card case"><b>Departure —— 移民</b>
-<p>近二、三年，奇門問事中「移民」係最多人問嘅頭三甲之一。通過奇門遁甲起卦，可以睇到問事人如果移民後能否找到工作、身邊長輩朋友有冇助力，從而加快適應當地生活等等。當然都有成功移民嘅個案，但不適合嘅個案亦都不少，所以做一個咁重要嘅決定之前，最好可以諮詢一下你嘅奇門遁甲命理師。</p></div>
-
-<img class="photo" src="images/IMG_2309.jpeg" alt="機場離港圖" loading="lazy">
-<div class="card case"><b>Learning or Suffering? —— 升中選校</b>
-<p>每年 4 月份都係好多小六學生家長煩惱嘅月份，因為要為子女選擇中學，心目中都有唔少心儀嘅中學：爸爸喜歡學校 A，媽媽喜歡學校 B，子女喜歡學校 C，究竟選邊一間好呢？可以諮詢一下你嘅奇門遁甲命理師，睇吓會唔會有多個意見參考下。</p></div>
-
-<img class="photo" src="images/IMG_2306.jpeg" alt="小六升中選校指南圖" loading="lazy">
-<div class="card case"><b>Frustration —— 布料出事，百萬訂單</b>
+<details class="case"><summary>Departure —— 移民</summary><div class="case-body">
+<p>近二、三年，奇門問事中「移民」係最多人問嘅頭三甲之一。通過奇門遁甲起卦，可以睇到問事人如果移民後能否找到工作、身邊長輩朋友有冇助力，從而加快適應當地生活等等。當然都有成功移民嘅個案，但不適合嘅個案亦都不少，所以做一個咁重要嘅決定之前，最好可以諮詢一下你嘅奇門遁甲命理師。</p><img class="photo" src="images/IMG_2309.jpeg" alt="機場離港圖" loading="lazy">
+</div></details><details class="case"><summary>Learning or Suffering? —— 升中選校</summary><div class="case-body">
+<p>每年 4 月份都係好多小六學生家長煩惱嘅月份，因為要為子女選擇中學，心目中都有唔少心儀嘅中學：爸爸喜歡學校 A，媽媽喜歡學校 B，子女喜歡學校 C，究竟選邊一間好呢？可以諮詢一下你嘅奇門遁甲命理師，睇吓會唔會有多個意見參考下。</p><img class="photo" src="images/IMG_2306.jpeg" alt="小六升中選校指南圖" loading="lazy">
+</div></details><details class="case"><summary>Frustration —— 布料出事，百萬訂單</summary><div class="case-body">
 <p>人生難免會遇上問題與挫折，既然無法避免，我們就該學會把挫折轉化為有利因素，從中獲得更大的成長與能力提升。</p>
 <p>早前為一個從事服裝貿易嘅客人用奇門遁甲占卜問事。問事人因為誤信朋友，採購咗一批有問題嘅布料，當收到布料準備生產時，先發現布料存有嚴重瑕疵，呢個問題將會引致價值百萬元嘅成衣貨期嚴重脫期。客人唔知如何處理為好，心想如果直接告訴海外買家出現問題，要求延期出貨——由於係首次交易就要延期，問事人好擔心會嚴重影響商譽，更甚者仲要按照合同規定，向海外買家支付高額賠償。為咗解決呢單價值數百萬元訂單嘅問題，我開咗一個奇門遁甲盤，幫問事人睇睇當中有咩玄機。</p>
 <p>奇門盤一開，發現代表工作嘅宮位帶有賊局、賊星和凶象所剋制，更與代表貨物嘅宮位相沖剋；貨物宮位內亦帶有錯誤問題和口舌是非嘅意象，占卜出嚟的確不太理想。不過，代表海外買家嘅宮位帶有貴人之象，而且係吉象生旺問事人，再加上財位亦生旺問事人。雖然有小破財嘅跡象，但問題仍有轉機。</p>
 <p>我當下向問事人表示不用擔心，因為呢位海外買家就係佢嘅貴人，對公司很信任。我建議問事人可以坦白直接地向買家說明情況，勇於面對問題，只要如此做，此事必能化險為夷；雖然買家會信任你們，但你們也要盡快解決布料問題，加快生產。數天後，問事人傳訊向我道謝，說海外買家已同意延期，只需賠償飛機運費便可，實在係不幸中之大幸。</p>
-<p><b>奇門問事雖然可幫助找到解決問題嘅方法及最好時機，但是問事人如果冇面對困境挫折嘅正向心態和勇於接受、保持冷靜思考找出解決問題嘅方法，也係不能逢凶化吉嘅。</b></p></div>
-
-<img class="photo" src="images/IMG_2312.jpeg" alt="Success Failure 路牌圖" loading="lazy">
+<p><b>奇門問事雖然可幫助找到解決問題嘅方法及最好時機，但是問事人如果冇面對困境挫折嘅正向心態和勇於接受、保持冷靜思考找出解決問題嘅方法，也係不能逢凶化吉嘅。</b></p><img class="photo" src="images/IMG_2312.jpeg" alt="Success Failure 路牌圖" loading="lazy">
 <img class="photo" src="images/IMG_2310.jpeg" alt="暗色門前男子圖" loading="lazy">
-<div class="card case"><b>奇門遁甲看世界之來到「婚姻終結時」</b>
+</div></details><details class="case"><summary>奇門遁甲看世界之來到「婚姻終結時」</summary><div class="case-body">
 <p>一段婚姻往往來到終結時，都會經過一段糾結嘅時間，究竟係選擇離婚好，定係繼續選擇默默忍受。當中包括很多原因：有嘅係為咗子女著想；有嘅係女方經濟上一直都係依靠男方，婚後一直做賢妻打理頭家，如果一旦離婚，生活便冇咗金錢上嘅依靠，唔知如何是好；有嘅係因為情感上嘅習慣，習慣咗身邊有這麼一個人，但另一半卻有外遇。</p>
-<p>好多人往往遇到以上情況都唔識得抉擇。<b>奇門遁甲起卦問事係可以看到問事人身邊嘅事、六親和人際關係，可以提供到客觀嘅分析和意見</b>，當然最終嘅選擇權都落喺問事人身上，因為感情嘢可以好唔理性，奇門遁甲起卦分析好容易，但最終問事人能否作出一個理智嘅決定，又係另一回事。</p></div>
-
-<img class="photo" src="images/IMG_2286.jpeg" alt="父母坐鞦韆與小孩插圖" loading="lazy">
-<div class="card case"><b>奇門遁甲：轉化擔憂的智慧</b>
+<p>好多人往往遇到以上情況都唔識得抉擇。<b>奇門遁甲起卦問事係可以看到問事人身邊嘅事、六親和人際關係，可以提供到客觀嘅分析和意見</b>，當然最終嘅選擇權都落喺問事人身上，因為感情嘢可以好唔理性，奇門遁甲起卦分析好容易，但最終問事人能否作出一個理智嘅決定，又係另一回事。</p><img class="photo" src="images/IMG_2286.jpeg" alt="父母坐鞦韆與小孩插圖" loading="lazy">
+</div></details><details class="case"><summary>奇門遁甲：轉化擔憂的智慧</summary><div class="case-body">
 <p>喺生活中，無論係感情定係工作上，我哋都會面對各種各樣嘅挑戰。呢啲挑戰如同一面鏡子，反映出我哋嘅內心狀態和解決問題嘅能力。以下嘅案例，展示如何利用奇門遁甲嘅智慧來應對感情上嘅疑慮。</p>
 <p>Grace（化名）係一名大學學生，近期因為與男友嘅誤會而感到沮喪，擔心呢段感情會因此而結束，於是決定尋求奇門遁甲嘅幫助。盤中顯示，雖然感情宮位受到阻礙，從奇門遁甲多個睇感情嘅系統均表示呢段感情並冇第三者出現，只有代表誤解與爭吵嘅象義。幸好盤中出現貴人星，暗示有助於改善溝通嘅機會。</p>
-<p>根據奇門卦象，我建議 Grace 主動與男友坦誠溝通，表達自己嘅感受和疑慮。雖然面對困難，但真誠嘅交流能夠化解誤會。幾天後，Grace 告訴我，他們成功地解決咗問題，感情變得更加穩固。呢個案例告訴我哋，面對感情上嘅懷疑和擔心，奇門遁甲均能幫助事主窺探事實嘅真相，並修補感情。</p></div>
-
-<img class="photo" src="images/IMG_2311.jpeg" alt="沙發上男女圖" loading="lazy">
-<h2 id="career">職業發展</h2>
+<p>根據奇門卦象，我建議 Grace 主動與男友坦誠溝通，表達自己嘅感受和疑慮。雖然面對困難，但真誠嘅交流能夠化解誤會。幾天後，Grace 告訴我，他們成功地解決咗問題，感情變得更加穩固。呢個案例告訴我哋，面對感情上嘅懷疑和擔心，奇門遁甲均能幫助事主窺探事實嘅真相，並修補感情。</p><img class="photo" src="images/IMG_2311.jpeg" alt="沙發上男女圖" loading="lazy">
+</div></details><h2 id="career">職業發展</h2>
 <div class="card"><ul>
 <li><b>做關鍵職業決定：</b>當遇到跳槽、轉行、升職機會時，用奇門遁甲盤去睇走唔走、邊個選擇風險較低同可發揮得更好，減少「一時衝動」嘅錯誤決定。</li>
 <li><b>設計升職加薪策略：</b>奇門可以幫你睇適合出擊嘅時間同方向，例如揀啱時機同上司溝通、爭取項目、或者展示成績，令你每一步都踩中「順風位」。</li>
