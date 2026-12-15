@@ -387,7 +387,7 @@ document.querySelectorAll('.help-col details').forEach(function(d){
 <script>document.querySelectorAll("details").forEach(function(d){d.addEventListener("toggle",function(){if(d.open){d.querySelectorAll("img.photo").forEach(function(i){i.classList.remove("show");requestAnimationFrame(function(){requestAnimationFrame(function(){i.classList.add("show")})})})}})});</script>
 <script>var b=document.querySelector(".burger"),m=document.querySelector(".mobile-menu");b.addEventListener("click",function(){m.classList.toggle("open");b.textContent=m.classList.contains("open")?"✕":"☰"});m.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){m.classList.remove("open");b.textContent="☰"})});</script>
 <script>
-if(window.innerWidth<=700){
+if(false){
  var panel=document.createElement("div");panel.className="help-panel";
  document.querySelector(".help-cols").after(panel);
  document.querySelectorAll(".help-col details").forEach(function(d){
