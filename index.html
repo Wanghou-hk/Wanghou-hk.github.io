@@ -364,4 +364,5 @@ document.querySelectorAll('.help-col details').forEach(function(d){
 });
 </script>
 <script>var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll("img.photo").forEach(function(i){io.observe(i)});</script>
+<script>document.querySelectorAll("details").forEach(function(d){d.addEventListener("toggle",function(){if(d.open){d.querySelectorAll("img.photo").forEach(function(i){i.classList.remove("show");requestAnimationFrame(function(){requestAnimationFrame(function(){i.classList.add("show")})})})}})});</script>
 </body></html>
