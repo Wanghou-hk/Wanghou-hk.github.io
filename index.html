@@ -397,4 +397,5 @@ if(false){
 </script>
 <script>var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("show");io2.unobserve(e.target)}})},{threshold:.08});document.querySelectorAll("h2,.card,details.chapter-btn,details.case").forEach(function(el){io2.observe(el)});</script>
 <script>var openY=null;document.querySelector(".burger").addEventListener("click",function(){openY=window.scrollY});window.addEventListener("scroll",function(){var m=document.querySelector(".mobile-menu"),b=document.querySelector(".burger");if(m&&m.classList.contains("open")&&openY!==null&&Math.abs(window.scrollY-openY)>120){m.classList.remove("open");b.textContent="☰";openY=null}},{passive:true});</script>
+<script>window.addEventListener("scroll",function(){document.querySelectorAll(".more-menu[open]").forEach(function(d){d.removeAttribute("open")})},{passive:true});</script>
 </body></html>
