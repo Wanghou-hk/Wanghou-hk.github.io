@@ -280,4 +280,18 @@ document.addEventListener('click',function(e){
     if(!d.contains(e.target)||e.target.closest('.dropdown a')) d.removeAttribute('open');
   });
 });
+</script><script>
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var id=a.getAttribute('href').slice(1);
+    var el=document.getElementById(id);
+    if(!el) return;
+    e.preventDefault();
+    var bar=document.querySelector('.topbar');
+    var offset=bar?bar.offsetHeight+10:10;
+    var y=el.getBoundingClientRect().top+window.scrollY-offset;
+    window.scrollTo({top:y,behavior:'smooth'});
+    history.replaceState(null,'','#'+id);
+  });
+});
 </script></body></html>
