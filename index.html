@@ -202,7 +202,13 @@ details.chapter-btn[open],details.case[open]{width:100%;max-width:none}
 .help-col summary{height:auto;border-radius:16px;justify-content:flex-start}
 @media(max-width:700px){.topbar{flex-wrap:wrap;gap:8px 14px;padding:10px 14px}.brand{margin-right:18px}}
 @media(max-width:700px){.help-cols{grid-template-columns:repeat(3,1fr);gap:6px}.help-col{gap:6px}.help-col summary{font-size:11px;padding:6px 3px}}
-</style></head><body><main id="top"><div class="topbar"><a class="brand" href="#top">泓晧<span>奇門遁甲</span></a><nav class="topnav-simple"><a href="#about">關於泓晧</a><a href="#help">奇門應用</a><a href="#services">專業服務</a><a href="#booking">預約方式</a><a href="#course">恩師課程</a><details class="more-menu"><summary>其他 ▾</summary><div class="dropdown"><a href="#cases">奇門案例感想</a><a href="#legend">奇門遁甲之傳說</a><a href="#secret">奇門遁甲秘傳</a><a href="#social">社交媒體</a></div></details></nav></div><span class="tag">歡迎進入泓晧師傅嘅奇門遁甲多元維度空間</span><h2 id="about"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4a5a6e" stroke-width="2" style="vertical-align:-4px;margin-right:6px"><path d="M3 21V3h18v18H9v-6h6v-6H9"/></svg>關於泓晧</h2>
+
+.burger{display:none;background:var(--slate);color:#fff;border:0;width:46px;height:46px;font-size:24px;cursor:pointer;border-radius:6px}
+.mobile-menu{display:none;flex-direction:column;background:#fff;border:1px solid var(--line);padding:8px 0}
+.mobile-menu a{padding:14px 22px;color:var(--slate-d);text-decoration:none;font-weight:700;border-bottom:1px solid var(--line)}
+.mobile-menu.open{display:flex}
+@media(max-width:700px){.topnav-simple{display:none}.burger{display:block}.topbar{flex-wrap:nowrap;justify-content:space-between}}
+</style></head><body><main id="top"><div class="topbar"><a class="brand" href="#top">泓晧<span>奇門遁甲</span></a><nav class="topnav-simple"><a href="#about">關於泓晧</a><a href="#help">奇門應用</a><a href="#services">專業服務</a><a href="#booking">預約方式</a><a href="#course">恩師課程</a><details class="more-menu"><summary>其他 ▾</summary><div class="dropdown"><a href="#cases">奇門案例感想</a><a href="#legend">奇門遁甲之傳說</a><a href="#secret">奇門遁甲秘傳</a><a href="#social">社交媒體</a></div></details></nav><button class="burger" aria-label="選單">☰</button></div><nav class="mobile-menu"><a href="#about">關於泓晧</a><a href="#help">奇門應用</a><a href="#services">專業服務</a><a href="#cases">奇門案例感想</a><a href="#legend">奇門遁甲之傳說</a><a href="#secret">奇門遁甲秘傳</a><a href="#course">恩師課程</a><a href="#social">社交媒體</a><a href="#booking">預約方式</a></nav><span class="tag">歡迎進入泓晧師傅嘅奇門遁甲多元維度空間</span><h2 id="about"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4a5a6e" stroke-width="2" style="vertical-align:-4px;margin-right:6px"><path d="M3 21V3h18v18H9v-6h6v-6H9"/></svg>關於泓晧</h2>
 <div class="about-cols"><div class="card about-card">
 <p class="about-lead">承蒙恩師賞識和提攜，成為「雲清子奇門遁甲」粵語及普通話玄學課程<strong>助教之一</strong>，擁有多年教學經驗。</p>
 <p>教學過程令我接觸到各行各業嘅客人及學生，見識到各種唔一樣嘅人生同命運：</p>
@@ -358,4 +364,5 @@ document.querySelectorAll('.help-col details').forEach(function(d){
 </script>
 <script>var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll("img.photo").forEach(function(i){io.observe(i)});</script>
 <script>document.querySelectorAll("details").forEach(function(d){d.addEventListener("toggle",function(){if(d.open){d.querySelectorAll("img.photo").forEach(function(i){i.classList.remove("show");requestAnimationFrame(function(){requestAnimationFrame(function(){i.classList.add("show")})})})}})});</script>
+<script>var b=document.querySelector(".burger"),m=document.querySelector(".mobile-menu");b.addEventListener("click",function(){m.classList.toggle("open");b.textContent=m.classList.contains("open")?"✕":"☰"});m.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){m.classList.remove("open");b.textContent="☰"})});</script>
 </body></html>
