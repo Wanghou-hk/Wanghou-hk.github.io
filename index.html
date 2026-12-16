@@ -1341,7 +1341,7 @@ main{width:100%;box-sizing:border-box}
 <div id="flystar-wrap">
 <h2 id="flystar">🧭 <span class="fly-year">2027</span>奇門飛星位置</h2>
 <p>屋企同公司邊個位要留意？<br>好位順勢發力，要留意嘅位低調小心就得。</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0"><button id="flyThis" type="button" style="padding:12px 26px;border-radius:999px;border:2px solid var(--orange);background:#fff;color:var(--orange);font-weight:700;font-size:17px;cursor:pointer">今年飛星</button><button id="flyNext" type="button" style="padding:12px 26px;border-radius:999px;border:2px solid var(--orange);background:#fff;color:var(--orange);font-weight:700;font-size:17px;cursor:pointer">下年飛星</button></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0"><button id="flyThis" type="button" style="padding:12px 26px;border-radius:999px;border:2px solid var(--orange);background:#fff;color:var(--orange);font-weight:700;font-size:17px;cursor:pointer">飛星</button><button id="flyNext" type="button" style="padding:12px 26px;border-radius:999px;border:2px solid var(--orange);background:#fff;color:var(--orange);font-weight:700;font-size:17px;cursor:pointer">飛星</button></div>
 <div class="fly-grid" id="flyGrid"></div>
 <p><a id="flyWa" href="https://wa.me/85255426726" target="_blank" style="display:inline-block;background:var(--orange);color:#fff;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none">想知自己屋企點佈局？WhatsApp 傾下</a></p>
 </div>
@@ -1365,7 +1365,7 @@ document.getElementById('flyWa').href='https://wa.me/85255426726?text='+encodeUR
 [['flyThis',now.year],['flyNext',now.year+1]].forEach(function(b){var el=document.getElementById(b[0]);var on=b[1]===y;el.style.background=on?'var(--orange)':'#fff';el.style.color=on?'#fff':'var(--orange)'});
 }
 var bT=document.getElementById('flyThis'),bN=document.getElementById('flyNext');
-bT.textContent='今年飛星（'+now.year+'）';bN.textContent='下年飛星（'+(now.year+1)+'）';
+bT.textContent=now.year+'飛星';bN.textContent=(now.year+1)+'飛星';
 bT.onclick=function(){render(now.year)};bN.onclick=function(){render(now.year+1)};
 render(year);
 window.__flystar={flyYearAt:flyYearAt,centerStar:centerStar,gridFor:gridFor,year:year};
