@@ -1349,7 +1349,7 @@ main{width:100%;box-sizing:border-box}
 (function(){
 var STARS={1:['一白','桃花／人緣／貴人','star-1bai.jpg'],2:['二黑','病符／健康','star-2hei.jpg'],3:['三碧','是非／鬥爭','star-3bi.jpg'],4:['四綠','文昌','star-4lv.jpg'],5:['五黃','凶災／意外','star-5huang.jpg'],6:['六白','偏財／官運／權力','star-6bai.jpg'],7:['七赤','破財／口舌','star-7chi.jpg'],8:['八白','正財','star-8bai.jpg'],9:['九紫','喜慶','star-9zi.jpg']};
 /* 顯示次序（上北下南）：東南、南、西南／東、中宮、西／東北、北、西北；偏移：西北+1 西+2 東北+3 南+4 北+5 西南+6 東+7 東南+8 */
-var CELLS=[['東南',8],['南',4],['西南',6],['東',7],['中宮',0],['西',2],['東北',3],['北',5],['西北',1]];
+var CELLS=[['西北',1],['北',5],['東北',3],['西',2],['中宮',0],['東',7],['西南',6],['南',4],['東南',8]];
 function hkNow(){try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=+x.value});return o}catch(e){var d=new Date();return{year:d.getFullYear(),month:d.getMonth()+1,day:d.getDate()}}}
 function flyYearAt(y,m){return m>=12?y+1:y} /* 每年12月1號起排下一年 */
 function centerStar(year){return ((9-(year-2027)-1)%9+9)%9+1} /* 2027中宮九紫，逐年減一 */
