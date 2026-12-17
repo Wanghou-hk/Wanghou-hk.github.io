@@ -1644,7 +1644,15 @@ window.scrollTo({top:y,behavior:'smooth'});
 (function(){function hit(k){fetch('https://abacus.jasoncameron.dev/hit/wanghouhk/'+k).catch(function(){})}
 hit('pageviews');
 try{var d=new Date().toISOString().slice(0,10);if(localStorage.getItem('wh_visit')!==d){localStorage.setItem('wh_visit',d);hit('visits');}}catch(e){hit('visits');}
-document.addEventListener('click',function(e){var a=e.target.closest('a[href*="wa.me"]');if(a)hit('whatsapp');if(e.target.closest('#askBtn'))hit('askcast');});
+document.addEventListener('click',function(e){var a=e.target.closest('a[href*="wa.me"]');if(a)hit('whatsapp');if(e.target.closest('#askBtn'))hit('askcast');
+if(e.target.closest('.help-cols'))hit('help');
+if(e.target.closest('.svc-list'))hit('services');
+if(e.target.closest('.blog-open'))hit('blog');
+if(e.target.closest('.case-grid'))hit('cases');
+if(e.target.closest('.fly-cell'))hit('flystar');
+if(e.target.closest('#insights'))hit('insights');
+var h=e.target.closest('details.chapter-btn summary');if(h&&/第.章/.test(h.textContent))hit('secret');
+});
 })();
 </script>
 </body></html>

@@ -5,8 +5,15 @@
 <div class="card"><div class="num" id="pageviews">…</div><div class="lab">總瀏覽次數</div></div>
 <div class="card"><div class="num" id="whatsapp">…</div><div class="lab">撳 WhatsApp 次數</div></div>
 <div class="card"><div class="num" id="askcast">…</div><div class="lab">問事起盤次數</div></div>
+<div class="card"><div class="num" id="help">…</div><div class="lab">撳「奇門遁甲幫到你什麼」次數</div></div>
+<div class="card"><div class="num" id="services">…</div><div class="lab">撳命理服務次數</div></div>
+<div class="card"><div class="num" id="flystar">…</div><div class="lab">撳飛星九宮格次數</div></div>
+<div class="card"><div class="num" id="cases">…</div><div class="lab">撳案例感想次數</div></div>
+<div class="card"><div class="num" id="blog">…</div><div class="lab">撳泓晧手記次數</div></div>
+<div class="card"><div class="num" id="insights">…</div><div class="lab">撳學習心得次數</div></div>
+<div class="card"><div class="num" id="secret">…</div><div class="lab">撳遁甲秘傳次數</div></div>
 <button onclick="load()">🔄 更新數字</button>
 <script>
-function load(){['visits','pageviews','whatsapp','askcast'].forEach(function(k){fetch('https://abacus.jasoncameron.dev/get/wanghouhk/'+k).then(function(r){return r.json()}).then(function(d){document.getElementById(k).textContent=(d.value!==undefined?d.value:0)}).catch(function(){document.getElementById(k).textContent='—'})})}
+function load(){['visits','pageviews','whatsapp','askcast','help','services','flystar','cases','blog','insights','secret'].forEach(function(k){fetch('https://abacus.jasoncameron.dev/get/wanghouhk/'+k).then(function(r){return r.json()}).then(function(d){document.getElementById(k).textContent=(d.value!==undefined?d.value:0)}).catch(function(){document.getElementById(k).textContent='—'})})}
 load();
 </script></body></html>
