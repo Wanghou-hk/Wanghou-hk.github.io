@@ -1650,7 +1650,7 @@ if(e.target.closest('.svc-list'))hit('services');
 if(e.target.closest('.blog-open'))hit('blog');
 if(e.target.closest('.case-grid'))hit('cases');
 if(e.target.closest('.fly-cell'))hit('flystar');
-if(e.target.closest('#insights'))hit('insights');
+if(e.target.closest('button[onclick*=openInsights]'))hit('insights');
 var h=e.target.closest('details.chapter-btn summary');if(h&&/第.章/.test(h.textContent))hit('secret');
 });
 })();
