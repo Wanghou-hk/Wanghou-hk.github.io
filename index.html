@@ -1315,7 +1315,7 @@ document.getElementById('askWa').href='https://wa.me/85255426726?text='+encodeUR
 document.getElementById('askBtn').addEventListener('click',function(){
 var cq=new URLSearchParams(location.search).get('cast');if(cq){var b=cq.split('-');renderAsk(castChart(new Date(+b[0],+b[1]-1,+b[2],+b[3],+b[4])));return}
 var c=castChart(hkNowDate());renderAsk(c);
-document.getElementById('askResult').scrollIntoView({behavior:'smooth',block:'nearest'});
+var _ar=document.getElementById('askResult');window.scrollTo({top:_ar.getBoundingClientRect().top+window.scrollY-70,behavior:'smooth'});
 });
 
 document.getElementById('askSave').addEventListener('click',function(){
