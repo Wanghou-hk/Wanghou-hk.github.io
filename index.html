@@ -1393,7 +1393,15 @@ main{width:100%;box-sizing:border-box}
 <h2 id="flystar">🧭 奇門流年飛星位置</h2>
 <p>屋企同公司邊個位要留意？<br>好位順勢發力，要留意嘅位低調小心就得。</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0"><button id="flyThis" type="button" style="padding:12px 26px;border-radius:999px;border:2px solid var(--orange);background:#fff;color:var(--orange);font-weight:700;font-size:17px;cursor:pointer">飛星</button><button id="flyNext" type="button" style="padding:12px 26px;border-radius:999px;border:2px solid var(--orange);background:#fff;color:var(--orange);font-weight:700;font-size:17px;cursor:pointer">飛星</button></div>
-<div class="fly-grid" id="flyGrid"></div><p style="margin:18px 0;max-width:min(520px,92vw);text-align:center"><a href="https://wa.me/85255426726?text=%E4%BD%A0%E5%A5%BD%E6%B3%93%E6%99%A7%E5%B8%AB%E5%82%85%EF%BC%8C%E6%88%91%E6%83%B3%E7%9F%A5%E5%A6%82%E4%BD%95%E5%8C%96%E8%A7%A3%E6%B5%81%E5%B9%B4%E7%97%85%E4%BD%8D%EF%BC%8C%E6%83%B3%E5%95%8F%E5%90%93%E8%A9%B3%E6%83%85%E3%80%82" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:700;text-align:center;line-height:1.5">💬 想知如何化解流年病位？<br>WhatsApp 問詳情</a></p>
+<div class="fly-grid" id="flyGrid"></div><p style="color:#888;margin:8px 0 0">👆 撳入每個宮位，睇嗰粒飛星嘅提醒</p>
+<style>.fly-cell{cursor:pointer}.fly-cell:active{transform:scale(.98)}#flyModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;padding:20px}#flyCard{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:28px;box-shadow:0 12px 40px rgba(0,0,0,.3)}#flyCard h3{margin:0 0 4px;color:var(--slate-d);font-size:24px}#flyCard .fly-rep2{color:var(--orange);font-weight:700;margin-bottom:12px}#flyCard li{margin:8px 0;line-height:1.7}#flyClose{background:var(--orange);color:#fff;border:none;padding:11px 34px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px}</style>
+<div id="flyModal" onclick="if(event.target===this)closeFly()"><div id="flyCard"><h3 id="flyTitle"></h3><div class="fly-rep2" id="flyRep"></div><ul id="flyTips" style="padding-left:20px;margin:0"></ul><p style="color:#888;font-size:14px;margin-top:14px">以上係一般提醒，個人情況要配合命盤同屋企實際布局先準。</p><button id="flyClose" onclick="closeFly()">知道喇</button></div></div>
+<script>
+var FLYTIPS={1:['適合社交、見客、傾合作，人緣貴人運較旺','單身嘅可以多出席聚會，緣份容易出現','已有伴侶嘅，異性緣旺更要識得分寸'],2:['呢個位今年要留意健康，保持整潔通風','作息飲食要規律，身體唔舒服及早就醫','盡量避免喺呢個位大興土木、敲打裝修'],3:['是非口舌位，講嘢留三分，唔好衝動爭拗','重要嘢白紙黑字寫清楚，減少誤會','同人合作要講明分工，免傷和氣'],4:['文昌位，利讀書、考試、思考同創作','書枱保持整齊，喺呢個位溫書做嘢更專心','學生同文職人士今年要善用呢個位'],5:['五黃凶位，今年要低調小心，唔好冒險','避免喺呢個位大裝修、敲打鑽牆','出行留神，投資唔好貪心博大'],6:['官運權力位，適合爭取表現、升職加薪','偏財運唔錯，但量力而為，唔好沉迷投機','做管理、帶團隊嘅今年較有威信'],7:['破財口舌位，睇實荷包，唔好亂借錢做擔保','講嘢小心，防口舌是非惹上身','用金屬利器要留神，唔好心急'],8:['正財位，利正職收入、生意同儲蓄','勤力耕耘會有回報，適合定理財計劃','想置業儲錢嘅，今年係打好基礎嘅時候'],9:['喜慶位，利喜事、慶祝、人緣桃花','有好機會要把握，唔好怕表現自己','九紫屬火，留意火燭同電器安全']};
+function showFly(star,dir,name,rep){document.getElementById('flyTitle').textContent=dir+'・'+name;document.getElementById('flyRep').textContent=rep;document.getElementById('flyTips').innerHTML=FLYTIPS[star].map(function(t){return '<li>'+t+'</li>'}).join('');document.getElementById('flyModal').style.display='flex'}
+function closeFly(){document.getElementById('flyModal').style.display='none'}
+</script>
+<p style="margin:18px 0;max-width:min(520px,92vw);text-align:center"><a href="https://wa.me/85255426726?text=%E4%BD%A0%E5%A5%BD%E6%B3%93%E6%99%A7%E5%B8%AB%E5%82%85%EF%BC%8C%E6%88%91%E6%83%B3%E7%9F%A5%E5%A6%82%E4%BD%95%E5%8C%96%E8%A7%A3%E6%B5%81%E5%B9%B4%E7%97%85%E4%BD%8D%EF%BC%8C%E6%83%B3%E5%95%8F%E5%90%93%E8%A9%B3%E6%83%85%E3%80%82" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:700;text-align:center;line-height:1.5">💬 想知如何化解流年病位？<br>WhatsApp 問詳情</a></p>
 </div>
 <script>
 (function(){
@@ -1409,7 +1417,7 @@ var q=new URLSearchParams(location.search).get('flydate');if(q){var a=q.split('-
 function render(y){
 document.querySelectorAll('.fly-year').forEach(function(el){el.textContent=y});
 document.getElementById('flyGrid').innerHTML=gridFor(y).map(function(c){
-return '<div class="fly-cell'+(c.dir==='中宮'?' fly-center':'')+'"><img src="images/'+c.img+'" alt="'+c.name+'公仔" loading="lazy"><div class="fly-dir">'+c.dir+'・'+c.name+'</div><div class="fly-rep">'+c.rep+'</div></div>'}).join('');
+return '<div class="fly-cell'+(c.dir==='中宮'?' fly-center':'')+'" onclick="showFly('+c.star+',\''+c.dir+'\',\''+c.name+'\',\''+c.rep+'\')"><img src="images/'+c.img+'" alt="'+c.name+'公仔" loading="lazy"><div class="fly-dir">'+c.dir+'・'+c.name+'</div><div class="fly-rep">'+c.rep+'</div></div>'}).join('');
 [['flyThis',now.year],['flyNext',now.year+1]].forEach(function(b){var el=document.getElementById(b[0]);var on=b[1]===y;el.style.background=on?'var(--orange)':'#fff';el.style.color=on?'#fff':'var(--orange)'});
 }
 var bT=document.getElementById('flyThis'),bN=document.getElementById('flyNext');
