@@ -1565,8 +1565,13 @@ if(false){
 <script>window.addEventListener("scroll",function(){document.querySelectorAll(".more-menu[open]").forEach(function(d){d.removeAttribute("open")})},{passive:true});</script>
 <script>(function(){var dirs=["enter-left","enter-right","enter-top"];document.querySelectorAll("h2,.card,details.chapter-btn,details.case,img.photo").forEach(function(el,i){el.classList.add(dirs[i%3])})})();</script>
 <script>
-document.getElementById('feeBtn').addEventListener('click',function(){
-document.querySelectorAll('#services ~ .svc-list details, .svc-list details').forEach(function(d){d.open=true});
+document.getElementById('feeBtn').addEventListener('click',function(e){
+e.preventDefault();
+document.querySelectorAll('.svc-list details').forEach(function(d){d.open=true});
+var t=document.getElementById('services');
+var bar=document.querySelector('.topbar');
+var y=t.getBoundingClientRect().top+window.scrollY-(bar?bar.offsetHeight:0)-8;
+window.scrollTo({top:y,behavior:'smooth'});
 });
 </script>
 </body></html>
