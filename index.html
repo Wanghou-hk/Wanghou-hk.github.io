@@ -1363,7 +1363,7 @@ m.innerHTML='<div style="background:#fff;border-radius:18px;max-width:520px;widt
 document.body.appendChild(m);
 m.addEventListener('click',function(e){if(e.target===m)m.style.display='none'});
 document.getElementById('askImgClose').addEventListener('click',function(){m.style.display='none'});
-document.getElementById('askImgShare').addEventListener('click',function(){var img=document.getElementById('askImgPreview');var parts=img.src.split(',');var bin=atob(parts[1]);var arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var file=new File([arr],'qimen-chart.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'奇門盤面圖'}).catch(function(){});}else{var a=document.createElement('a');a.download='qimen-chart.png';a.href=img.src;a.click();}});
+
 }
 document.getElementById('askImgPreview').src=dataUrl;m.style.display='flex';
 });
