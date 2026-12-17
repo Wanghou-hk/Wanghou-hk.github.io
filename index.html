@@ -1309,7 +1309,7 @@ if(p===5)return '中五宮：'+(c.yang?'陽遁':'陰遁')+c.ju+'局 '+c.xun.head
 var marks=palaceMarks(c,p).map(function(m){return m.label}).join('、');
 return PAL[p].name+'（'+PAL[p].dir+'）：'+c.godAt[p]+' '+c.tianStar[p]+' '+c.renDoor[p]+' 天盤'+tianGansAt(c,p).join('')+' 地盤'+(p===2?c.diPan[2]+c.diPan[5]:c.diPan[p])+' 引干'+anGansAt(c,p).join('')+(c.kongPalaces[p]?' 空亡':'')+(p===c.maPalace?' 馬星':'')+(marks?' '+marks:'');
 });
-var msg='你好泓晧師傅，我喺網站「問事起盤」起咗個盤（問事時間：'+meta+'），想請你幫我睇下。我想問嘅事係：';
+var msg='你好泓晧師傅，我喺網站「問事起盤」起咗個盤，想請你幫我睇下。\n• 問事時間：'+meta+'\n• 我想問嘅事係：';
 document.getElementById('askWa').href='https://wa.me/85255426726?text='+encodeURIComponent(msg);
 }
 document.getElementById('askBtn').addEventListener('click',function(){
