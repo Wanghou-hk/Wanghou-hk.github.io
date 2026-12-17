@@ -1329,23 +1329,28 @@ var cx=30+(i%3)*285,cy=150+Math.floor(i/3)*285;
 x.fillStyle=p===5?'#fff3e6':((p===2||p===4||p===6||p===8)?'#eef4fb':'#fdf6e3');
 x.strokeStyle='#d8c9a3';x.lineWidth=2;
 x.beginPath();x.roundRect(cx,cy,270,270,18);x.fill();x.stroke();
-x.fillStyle='#33475b';x.font='bold 30px sans-serif';
+x.fillStyle='#33475b';x.textAlign='center';
 if(p===5){
-x.fillText('中五宮',cx+135,cy+55);
-x.font='34px sans-serif';
-x.fillText((c.yang?'陽遁':'陰遁')+c.ju+'局',cx+135,cy+115);
-x.fillText(c.xun.headName+c.xun.yi+'旬',cx+135,cy+170);
-x.fillText(c.hourGZ.stem+c.hourGZ.branch+'時',cx+135,cy+225);
+x.font='bold 40px sans-serif';
+x.fillText((c.yang?'陽':'陰')+' '+CN_NUM[c.ju]+' 局',cx+135,cy+70);
+x.fillText(c.xun.headName.charAt(0)+' '+c.xun.headName.charAt(1)+' '+c.xun.yi+' 旬',cx+135,cy+140);
+x.fillText(c.hourGZ.stem+' '+c.hourGZ.branch+' 時',cx+135,cy+210);
+x.font='34px sans-serif';x.fillText(shortDoor(c.shiDoor)+' '+((c.fuPalace0===5)?'芮':shortStar(c.fuStar))+' '+c.diPan[5],cx+135,cy+258);
 return;}
-x.fillText(PAL[p].name+'・'+PAL[p].dir,cx+135,cy+48);
-x.font='36px sans-serif';
-x.fillText(c.godAt[p],cx+135,cy+105);
-x.fillText(c.tianStar[p]+' '+tianGansAt(c,p).join(''),cx+135,cy+160);
-x.fillText(c.renDoor[p]+' '+(p===2?c.diPan[2]+c.diPan[5]:c.diPan[p]),cx+135,cy+215);
-var extra=[];if(c.kongPalaces[p])extra.push('空亡');if(p===c.maPalace)extra.push('馬星');
-palaceMarks(c,p).forEach(function(m){extra.push(m.label)});
-x.font='26px sans-serif';x.fillStyle='#c0392b';
-x.fillText('引干'+anGansAt(c,p).join('')+(extra.length?' '+extra.join('、'):''),cx+135,cy+255);
+x.font='24px sans-serif';x.textAlign='left';x.fillStyle='#8a94a6';x.fillText(p,cx+14,cy+34);
+if(c.kongPalaces[p]){x.fillStyle='#c0392b';x.textAlign='right';x.fillText('空',cx+256,cy+34);}
+if(p===c.maPalace){x.fillStyle='#c0392b';x.textAlign='right';x.fillText('馬',cx+256,cy+66);}
+x.textAlign='center';x.fillStyle='#33475b';x.font='bold 52px sans-serif';
+var cols=[cx+55,cx+135,cx+215];
+x.fillText(anGansAt(c,p).join(''),cols[0],cy+80);
+x.fillText(shortGod(c.godAt[p]),cols[1],cy+80);
+x.fillText(shortGod(c.diGods[p]),cols[2],cy+80);
+x.fillText(shortStar(c.tianStar[p]),cols[1],cy+155);
+x.fillText(tianGansAt(c,p).join(''),cols[2],cy+155);
+x.fillText(shortDoor(c.renDoor[p]),cols[1],cy+230);
+x.fillText(p===2?c.diPan[2]+c.diPan[5]:c.diPan[p],cols[2],cy+230);
+var marks=palaceMarks(c,p).map(function(m){return m.short||m.label}).join(' ');
+if(marks){x.font='bold 26px sans-serif';x.fillStyle='#c0392b';x.fillText(marks,cx+135,cy+262);}
 });
 x.save();x.translate(450,590);x.rotate(-0.32);x.fillStyle='rgba(51,71,91,0.16)';x.font='bold 84px sans-serif';x.fillText('泓晧奇門遁甲',0,0);x.restore();
 x.fillStyle='#f07d4f';x.font='bold 30px sans-serif';x.fillText('wanghouhk.com',450,1045);
