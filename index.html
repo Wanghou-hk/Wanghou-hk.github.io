@@ -322,7 +322,7 @@ h2.show,.card.show,details.chapter-btn.show,details.case.show,img.photo.show{opa
 <div class="ask-meta" id="askMeta"></div>
 <div class="ask-board" id="askBoard"></div>
 <p class="ask-cta">呢個，就係你問事嗰一刻起嘅盤。想知你心入面嗰條問題，呢個盤會點答？WhatsApp 泓晧師傅，幫你睇清方向和找解決辦法。</p>
-<a class="ask-wa" id="askWa" href="https://wa.me/85255426726" target="_blank">WhatsApp 泓晧師傅</a>
+<a class="ask-wa" id="askWa" href="https://wa.me/85255426726" target="_blank">WhatsApp 泓晧師傅</a> <button class="ask-wa" id="askSave" type="button" style="background:#fff;color:var(--orange);border:2px solid var(--orange);cursor:pointer;font-size:16px">儲存盤面圖</button><p class="ask-hint">撳 WhatsApp 會連埋個盤嘅文字過去；想俾埋圖師傅睇，先儲存盤面圖，再喺 WhatsApp 貼過去。</p>
 </div>
 </div>
 <script>
@@ -1282,9 +1282,10 @@ function shortStar(s){return s?s.charAt(1):''}
 function shortDoor(d){return d?d.charAt(0):''}
 function hkNowDate(){try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=+x.value});return new Date(o.year,o.month-1,o.day,o.hour%24,o.minute,o.second)}catch(e){return new Date()}}
 function pad2(n){return String(n).padStart(2,'0')}
-function renderAsk(c){
+var lastAsk=null,lastMeta='';
+function renderAsk(c){lastAsk=c;
 var meta=c.input.getFullYear()+'年'+(c.input.getMonth()+1)+'月'+c.input.getDate()+'日 '+pad2(c.input.getHours())+':'+pad2(c.input.getMinutes())+'（香港時間）・'+(c.yang?'陽遁':'陰遁')+c.ju+'局・'+c.dayGZ.stem+c.dayGZ.branch+'日 '+c.hourGZ.stem+c.hourGZ.branch+'時';
-document.getElementById('askMeta').textContent=meta;
+document.getElementById('askMeta').textContent=meta;lastMeta=meta;
 document.getElementById('askBoard').innerHTML=GRID_ORDER.map(function(p){
 if(p===5){var cStar=(c.fuPalace0===5)?'芮':shortStar(c.fuStar);
 return '<div class="ask-cell ask-center">'
@@ -1315,6 +1316,39 @@ document.getElementById('askBtn').addEventListener('click',function(){
 var cq=new URLSearchParams(location.search).get('cast');if(cq){var b=cq.split('-');renderAsk(castChart(new Date(+b[0],+b[1]-1,+b[2],+b[3],+b[4])));return}
 var c=castChart(hkNowDate());renderAsk(c);
 document.getElementById('askResult').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+
+document.getElementById('askSave').addEventListener('click',function(){
+if(!lastAsk)return;var c=lastAsk;
+var cv=document.createElement('canvas');cv.width=900;cv.height=1080;var x=cv.getContext('2d');
+x.fillStyle='#fffaf2';x.fillRect(0,0,900,1080);
+x.fillStyle='#33475b';x.textAlign='center';x.font='bold 44px sans-serif';x.fillText('泓晧奇門遁甲・問事起盤',450,70);
+x.font='28px sans-serif';x.fillStyle='#666';x.fillText(lastMeta,450,120);
+GRID_ORDER.forEach(function(p,i){
+var cx=30+(i%3)*285,cy=150+Math.floor(i/3)*285;
+x.fillStyle=p===5?'#fff3e6':((p===2||p===4||p===6||p===8)?'#eef4fb':'#fdf6e3');
+x.strokeStyle='#d8c9a3';x.lineWidth=2;
+x.beginPath();x.roundRect(cx,cy,270,270,18);x.fill();x.stroke();
+x.fillStyle='#33475b';x.font='bold 30px sans-serif';
+if(p===5){
+x.fillText('中五宮',cx+135,cy+55);
+x.font='34px sans-serif';
+x.fillText((c.yang?'陽遁':'陰遁')+c.ju+'局',cx+135,cy+115);
+x.fillText(c.xun.headName+c.xun.yi+'旬',cx+135,cy+170);
+x.fillText(c.hourGZ.stem+c.hourGZ.branch+'時',cx+135,cy+225);
+return;}
+x.fillText(PAL[p].name+'・'+PAL[p].dir,cx+135,cy+48);
+x.font='36px sans-serif';
+x.fillText(c.godAt[p],cx+135,cy+105);
+x.fillText(c.tianStar[p]+' '+tianGansAt(c,p).join(''),cx+135,cy+160);
+x.fillText(c.renDoor[p]+' '+(p===2?c.diPan[2]+c.diPan[5]:c.diPan[p]),cx+135,cy+215);
+var extra=[];if(c.kongPalaces[p])extra.push('空亡');if(p===c.maPalace)extra.push('馬星');
+palaceMarks(c,p).forEach(function(m){extra.push(m.label)});
+x.font='26px sans-serif';x.fillStyle='#c0392b';
+x.fillText('引干'+anGansAt(c,p).join('')+(extra.length?' '+extra.join('、'):''),cx+135,cy+255);
+});
+x.fillStyle='#f07d4f';x.font='bold 30px sans-serif';x.fillText('wanghouhk.com',450,1045);
+var a=document.createElement('a');a.download='qimen-chart.png';a.href=cv.toDataURL('image/png');a.click();
 });
 window.__askCast=function(y,mo,d,h,mi){var c=castChart(new Date(y,mo-1,d,h,mi));renderAsk(c);return c};
 
