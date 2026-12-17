@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>泓晧奇門遁甲・瀏覽統計</title>
+<style>body{font-family:sans-serif;background:#fffaf2;color:#33475b;margin:0;padding:24px}h1{font-size:26px}.card{background:#fff;border:1px solid #e5dcc8;border-radius:16px;padding:22px;margin:14px 0;box-shadow:6px 6px 0 #e8eef2}.num{font-size:44px;font-weight:800;color:#f07d4f}.lab{font-size:18px;color:#666}button{background:#33475b;color:#fff;border:none;padding:12px 26px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer}</style></head>
+<body><h1>📊 泓晧奇門遁甲・瀏覽統計</h1><p>由 2026年12月17日傍晚開始計。</p>
+<div class="card"><div class="num" id="visits">…</div><div class="lab">訪客（每日每部機計一次）</div></div>
+<div class="card"><div class="num" id="pageviews">…</div><div class="lab">總瀏覽次數</div></div>
+<div class="card"><div class="num" id="whatsapp">…</div><div class="lab">撳 WhatsApp 次數</div></div>
+<div class="card"><div class="num" id="askcast">…</div><div class="lab">問事起盤次數</div></div>
+<button onclick="load()">🔄 更新數字</button>
+<script>
+function load(){['visits','pageviews','whatsapp','askcast'].forEach(function(k){fetch('https://abacus.jasoncameron.dev/get/wanghouhk/'+k).then(function(r){return r.json()}).then(function(d){document.getElementById(k).textContent=(d.value!==undefined?d.value:0)}).catch(function(){document.getElementById(k).textContent='—'})})}
+load();
+</script></body></html>
