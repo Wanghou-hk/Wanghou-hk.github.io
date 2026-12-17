@@ -1567,6 +1567,7 @@ if(false){
 <script>
 document.getElementById('feeBtn').addEventListener('click',function(e){
 e.preventDefault();
+document.querySelectorAll('.svc-list details').forEach(function(d){d.open=true});
 var t=document.getElementById('services');
 var bar=document.querySelector('.topbar');
 var y=t.getBoundingClientRect().top+window.scrollY-(bar?bar.offsetHeight:0)-8;
