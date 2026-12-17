@@ -1326,9 +1326,10 @@ x.fillStyle='#33475b';x.textAlign='center';x.font='bold 44px sans-serif';x.fillT
 x.font='28px sans-serif';x.fillStyle='#666';x.fillText(lastMeta,450,120);
 GRID_ORDER.forEach(function(p,i){
 var cx=30+(i%3)*285,cy=150+Math.floor(i/3)*285;
-x.fillStyle=p===5?'#fff3e6':((p===2||p===4||p===6||p===8)?'#eef4fb':'#fdf6e3');
+x.fillStyle=p===5?'#ffffff':((p===2||p===4||p===6||p===8)?'#b7dbff':'#ffffdc');
 x.strokeStyle='#d8c9a3';x.lineWidth=2;
 x.beginPath();x.roundRect(cx,cy,270,270,18);x.fill();x.stroke();
+if(p===c.dayPalace||p===c.hourTPalace){x.strokeStyle=(p===c.dayPalace&&p===c.hourTPalace)?'#bd8a1e':(p===c.dayPalace?'#0e7a6d':'#d95a2b');x.lineWidth=8;x.beginPath();x.roundRect(cx+5,cy+5,260,260,15);x.stroke();x.strokeStyle='#d8c9a3';x.lineWidth=2;}
 x.fillStyle='#33475b';x.textAlign='center';
 if(p===5){
 x.font='bold 40px sans-serif';
