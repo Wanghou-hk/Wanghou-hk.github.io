@@ -1347,6 +1347,7 @@ palaceMarks(c,p).forEach(function(m){extra.push(m.label)});
 x.font='26px sans-serif';x.fillStyle='#c0392b';
 x.fillText('引干'+anGansAt(c,p).join('')+(extra.length?' '+extra.join('、'):''),cx+135,cy+255);
 });
+x.save();x.translate(450,590);x.rotate(-0.32);x.fillStyle='rgba(51,71,91,0.16)';x.font='bold 84px sans-serif';x.fillText('泓晧奇門遁甲',0,0);x.restore();
 x.fillStyle='#f07d4f';x.font='bold 30px sans-serif';x.fillText('wanghouhk.com',450,1045);
 var a=document.createElement('a');a.download='qimen-chart.png';a.href=cv.toDataURL('image/png');a.click();
 });
@@ -1380,12 +1381,14 @@ main{width:100%;box-sizing:border-box}
 .fly-cell.fly-center{border:2px solid var(--orange)}
 @media(max-width:560px){.fly-grid{gap:6px}.fly-cell .fly-dir{font-size:14px}.fly-cell .fly-rep{font-size:12px}}
 </style>
-<div id="flystar-wrap">
+<style>
+.fly-grid,.ask-board{position:relative}
+.fly-grid::after,.ask-board::after{content:'泓晧奇門遁甲';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(28px,7vw,54px);font-weight:700;letter-spacing:.18em;color:rgba(51,71,91,.16);transform:rotate(-18deg);pointer-events:none;z-index:5;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+</style><div id="flystar-wrap">
 <h2 id="flystar">🧭 奇門飛星位置</h2>
 <p>屋企同公司邊個位要留意？<br>好位順勢發力，要留意嘅位低調小心就得。</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0"><button id="flyThis" type="button" style="padding:12px 26px;border-radius:999px;border:2px solid var(--orange);background:#fff;color:var(--orange);font-weight:700;font-size:17px;cursor:pointer">飛星</button><button id="flyNext" type="button" style="padding:12px 26px;border-radius:999px;border:2px solid var(--orange);background:#fff;color:var(--orange);font-weight:700;font-size:17px;cursor:pointer">飛星</button></div>
 <div class="fly-grid" id="flyGrid"></div>
-<p><a id="flyWa" href="https://wa.me/85255426726" target="_blank" style="display:inline-block;background:var(--orange);color:#fff;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none">想知自己屋企點佈局？WhatsApp 傾下</a></p>
 </div>
 <script>
 (function(){
@@ -1402,7 +1405,6 @@ function render(y){
 document.querySelectorAll('.fly-year').forEach(function(el){el.textContent=y});
 document.getElementById('flyGrid').innerHTML=gridFor(y).map(function(c){
 return '<div class="fly-cell'+(c.dir==='中宮'?' fly-center':'')+'"><img src="images/'+c.img+'" alt="'+c.name+'公仔" loading="lazy"><div class="fly-dir">'+c.dir+'・'+c.name+'</div><div class="fly-rep">'+c.rep+'</div></div>'}).join('');
-document.getElementById('flyWa').href='https://wa.me/85255426726?text='+encodeURIComponent('你好，我想問'+y+'奇門飛星風水佈局');
 [['flyThis',now.year],['flyNext',now.year+1]].forEach(function(b){var el=document.getElementById(b[0]);var on=b[1]===y;el.style.background=on?'var(--orange)':'#fff';el.style.color=on?'#fff':'var(--orange)'});
 }
 var bT=document.getElementById('flyThis'),bN=document.getElementById('flyNext');
