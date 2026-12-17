@@ -1339,7 +1339,7 @@ x.fillText(c.hourGZ.stem+' '+c.hourGZ.branch+' 時',cx+135,cy+210);
 x.font='34px sans-serif';x.fillText(shortDoor(c.shiDoor)+' '+((c.fuPalace0===5)?'芮':shortStar(c.fuStar))+' '+c.diPan[5],cx+135,cy+258);
 return;}
 x.font='24px sans-serif';x.textAlign='left';x.fillStyle='#8a94a6';x.fillText(p,cx+14,cy+34);
-if(c.kongPalaces[p]){x.fillStyle='#c0392b';x.textAlign='right';x.fillText('空',cx+256,cy+34);}
+if(c.kongPalaces[p]){x.fillStyle='#c0392b';x.font='bold 34px sans-serif';x.textAlign='left';x.fillText('空',cx+12,cy+112);x.font='24px sans-serif';}
 if(p===c.maPalace){x.fillStyle='#c0392b';x.font='bold 34px sans-serif';x.textAlign='left';x.fillText('馬',cx+12,cy+76);x.font='24px sans-serif';}
 x.textAlign='center';x.fillStyle='#33475b';x.font='bold 52px sans-serif';
 var cols=[cx+55,cx+135,cx+215];
