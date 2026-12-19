@@ -1305,7 +1305,7 @@ var marks='<div class="ask-marks">'+palaceMarks(c,p).map(function(m){return '<sp
 return '<div class="'+cls+'"><span class="ask-pnum">'+p+'</span>'
 +(c.kongPalaces[p]?'<span class="ask-kong">空</span>':'')
 +(p===c.maPalace?'<span class="ask-ma">馬</span>':'')
-+'<div class="ask-pgrid"><span class="ask-pin">'+anGanBoard(c,p)+'</span><span>'+shortGod(c.godAt[p])+'</span><span>'+shortGod(c.diGods[p])+'</span>'
++'<div class="ask-pgrid"><span class="ask-pin"></span><span>'+shortGod(c.godAt[p])+'</span><span></span>'
 +'<span></span><span>'+shortStar(c.tianStar[p])+'</span><span>'+tianGanBoard(c,p)+'</span>'
 +'<span></span><span>'+shortDoor(c.renDoor[p])+'</span><span>'+diGanBoard(c,p)+'</span></div>'+marks+'</div>';
 }).join('');
@@ -1313,7 +1313,7 @@ document.getElementById('askResult').style.display='block';
 var lines=GRID_ORDER.map(function(p){
 if(p===5)return '中五宮：'+(c.yang?'陽遁':'陰遁')+c.ju+'局 '+c.xun.headName+c.xun.yi+'旬 '+c.hourGZ.stem+c.hourGZ.branch+'時 地盤'+c.diPan[5];
 var marks=palaceMarks(c,p).map(function(m){return m.label}).join('、');
-return PAL[p].name+'（'+PAL[p].dir+'）：'+c.godAt[p]+' '+c.tianStar[p]+' '+c.renDoor[p]+' 天盤'+tianGansAt(c,p).join('')+' 地盤'+(p===2?c.diPan[2]+c.diPan[5]:c.diPan[p])+' 引干'+anGansAt(c,p).join('')+(c.kongPalaces[p]?' 空亡':'')+(p===c.maPalace?' 馬星':'')+(marks?' '+marks:'');
+return PAL[p].name+'（'+PAL[p].dir+'）：'+c.godAt[p]+' '+c.tianStar[p]+' '+c.renDoor[p]+' 天盤'+tianGansAt(c,p).join('')+' 地盤'+(p===2?c.diPan[2]+c.diPan[5]:c.diPan[p])+(c.kongPalaces[p]?' 空亡':'')+(p===c.maPalace?' 馬星':'')+(marks?' '+marks:'');
 });
 var msg='你好泓晧師傅，我喺網站「問事起盤」起咗個盤，想請你幫我睇下。\n\n• 問事時間：'+meta+'\n\n• 我想問嘅事係：';
 document.getElementById('askWa').href='https://wa.me/85255426726?text='+encodeURIComponent(msg);
@@ -1349,9 +1349,7 @@ if(c.kongPalaces[p]){x.fillStyle='#c0392b';x.font='bold 34px sans-serif';x.textA
 if(p===c.maPalace){x.fillStyle='#c0392b';x.font='bold 34px sans-serif';x.textAlign='left';x.fillText('馬',cx+(c.kongPalaces[p]?52:12),cy+76);x.font='24px sans-serif';}
 x.textAlign='center';x.fillStyle='#33475b';x.font='bold 52px sans-serif';
 var cols=[cx+55,cx+135,cx+215];
-x.fillText(anGansAt(c,p).join(''),cols[0],cy+155);
 x.fillText(shortGod(c.godAt[p]),cols[1],cy+80);
-x.fillText(shortGod(c.diGods[p]),cols[2],cy+80);
 x.fillText(shortStar(c.tianStar[p]),cols[1],cy+155);
 x.fillText(tianGansAt(c,p).join(''),cols[2],cy+155);
 x.fillText(shortDoor(c.renDoor[p]),cols[1],cy+230);
