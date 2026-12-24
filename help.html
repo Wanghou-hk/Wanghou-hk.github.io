@@ -224,7 +224,7 @@ details.chapter-btn[open] summary::before,details.case[open] summary::before{con
 details.chapter-btn summary::after,details.case summary::after{content:""}
 .help-col summary{flex-direction:row;align-items:center;text-align:left;background:#fff}
 .mobile-menu details summary{padding:14px 22px;font-weight:700;color:var(--slate-d);cursor:pointer;list-style:none;border-bottom:1px solid var(--line)}
-.mobile-menu details a{padding-left:38px}
+.mobile-menu details{display:grid;grid-template-columns:1fr 1fr}.mobile-menu details summary{grid-column:1/-1}.mobile-menu details a{display:block;padding:12px 22px;white-space:nowrap;border-bottom:1px solid var(--line)}
 .help-panel{display:none;border:1px solid var(--line);padding:16px 20px;margin-top:12px;background:#fff}
 .help-panel.open{display:block}
 h2,.card,details.chapter-btn,details.case{opacity:0;transform:translateX(-28px);transition:opacity .7s ease,transform .7s ease}
