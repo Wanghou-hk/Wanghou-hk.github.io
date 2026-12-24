@@ -276,8 +276,9 @@ h2.show,.card.show,details.chapter-btn.show,details.case.show,img.photo.show{opa
 #ask{text-align:center}
 #askResult{display:none;margin-top:20px}
 .ask-meta{font-weight:700;color:var(--slate-d);font-size:18px;margin-bottom:6px}
-/* 盤面排位跟用戶圖（2026-12-24）：淺青底、角宮白、邊宮淡黃、中宮淺灰；
-   宮內四列：引干(青綠,第二行起,雙干直疊)｜天神/星/門｜地神/天盤干/地干｜雙干第二字；
+/* 盤面排位跟用戶圖（2026-12-24），唔顯示引干同地盤八神（2026-12-24 用戶要求）：
+   淺青底、角宮白、邊宮淡黃、中宮淺灰；
+   宮內四列：左窄空位（俾空/馬）｜天神/星/門｜天盤干/地干｜雙干第二字；
    標記紅字底行（第一個對中列、第二個對右列） */
 .ask-board{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:480px;width:100%;margin:12px auto;padding:6px;background:#d3ecec;border:1px solid rgba(51,71,91,.35);border-radius:14px;container-type:inline-size;text-align:left;position:relative;box-sizing:border-box}
 .ask-board::after{content:'泓晧奇門遁甲';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(30px,11cqw,58px);font-weight:700;letter-spacing:.14em;color:rgba(51,71,91,.17);transform:rotate(-18deg);pointer-events:none;z-index:5;white-space:nowrap}
@@ -287,9 +288,8 @@ h2.show,.card.show,details.chapter-btn.show,details.case.show,img.photo.show{opa
 .ask-pnum{position:absolute;top:3.5%;right:6%;color:#66727f;font-size:clamp(.72rem,3.4cqw,1.1rem);line-height:1;z-index:2}
 .ask-kong{position:absolute;top:3%;left:5%;color:#d81f1e;font-weight:700;font-size:clamp(.95rem,5cqw,1.6rem);line-height:1.1;z-index:2}
 .ask-ma{position:absolute;bottom:3%;left:5%;color:#d81f1e;font-weight:700;font-size:clamp(.95rem,5cqw,1.6rem);line-height:1.1;z-index:2}
-.ask-pgrid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);flex:1;width:100%;align-items:center;justify-items:center;font-size:clamp(1rem,5.2cqw,1.7rem);line-height:1.15}
+.ask-pgrid{display:grid;grid-template-columns:.6fr 1fr 1fr .75fr;grid-template-rows:repeat(4,1fr);flex:1;width:100%;align-items:center;justify-items:center;font-size:clamp(1rem,5.2cqw,1.7rem);line-height:1.15}
 .ask-pgrid>span{white-space:nowrap}
-.ask-pin{color:#087f76;font-weight:700}
 .ask-mark{font-weight:700;color:#d81f1e;white-space:nowrap}
 .ask-crow{display:flex;justify-content:center;gap:.34em;font-size:clamp(.95rem,5cqw,1.65rem);line-height:1.2}
 .ask-cta{max-width:640px;margin:16px auto 0;line-height:1.7}
@@ -1274,13 +1274,13 @@ return '<div class="ask-cell ask-center">'
 var corner=(p===2||p===4||p===6||p===8);
 var cls='ask-cell '+(corner?'ask-blue':'ask-yellow')+(p===c.dayPalace?' is-day':'')+(p===c.hourTPalace?' is-hour':'');
 var mk=palaceMarks(c,p).map(function(m){return m.short||m.label});
-var pin=anGansAt(c,p),tg=tianGansAt(c,p),dg=(p===2?[c.diPan[2],c.diPan[5]]:[c.diPan[p]]);
+var tg=tianGansAt(c,p),dg=(p===2?[c.diPan[2],c.diPan[5]]:[c.diPan[p]]);
 return '<div class="'+cls+'"><span class="ask-pnum">'+p+'</span>'
 +(c.kongPalaces[p]?'<span class="ask-kong">空</span>':'')
 +(p===c.maPalace?'<span class="ask-ma">馬</span>':'')
-+'<div class="ask-pgrid"><span></span><span>'+shortGod(c.godAt[p])+'</span><span>'+shortGod(c.diGods[p])+'</span><span></span>'
-+'<span class="ask-pin">'+pin[0]+'</span><span>'+shortStar(c.tianStar[p])+'</span><span>'+tg[0]+'</span><span>'+(tg[1]||'')+'</span>'
-+'<span class="ask-pin">'+(pin[1]||'')+'</span><span>'+shortDoor(c.renDoor[p])+'</span><span>'+dg[0]+'</span><span>'+(dg[1]||'')+'</span>'
++'<div class="ask-pgrid"><span></span><span>'+shortGod(c.godAt[p])+'</span><span></span><span></span>'
++'<span></span><span>'+shortStar(c.tianStar[p])+'</span><span>'+tg[0]+'</span><span>'+(tg[1]||'')+'</span>'
++'<span></span><span>'+shortDoor(c.renDoor[p])+'</span><span>'+dg[0]+'</span><span>'+(dg[1]||'')+'</span>'
 +'<span></span><span class="ask-mark">'+(mk[0]||'')+'</span><span class="ask-mark">'+(mk[1]||'')+'</span><span></span></div></div>';
 }).join('');
 document.getElementById('askResult').style.display='block';
@@ -1322,17 +1322,15 @@ x.font='26px sans-serif';x.textAlign='right';x.fillStyle='#66727f';x.fillText(p,
 if(c.kongPalaces[p]){x.fillStyle='#d81f1e';x.font='bold 44px sans-serif';x.textAlign='left';x.fillText('空',cx+14,cy+52);}
 if(p===c.maPalace){x.fillStyle='#d81f1e';x.font='bold 44px sans-serif';x.textAlign='left';x.fillText('馬',cx+14,cy+252);}
 x.textAlign='center';x.font='48px sans-serif';
-var cols=[cx+42,cx+108,cx+174,cx+238],rows=[cy+62,cy+128,cy+194,cy+256];
-var pin=anGansAt(c,p),tg=tianGansAt(c,p),dg=(p===2?[c.diPan[2],c.diPan[5]]:[c.diPan[p]]);
+var cols=[cx+84,cx+160,cx+228],rows=[cy+62,cy+128,cy+194,cy+256];
+var tg=tianGansAt(c,p),dg=(p===2?[c.diPan[2],c.diPan[5]]:[c.diPan[p]]);
 var mk=palaceMarks(c,p).map(function(m){return m.short||m.label});
 x.fillStyle='#2e3a4a';
-x.fillText(shortGod(c.godAt[p]),cols[1],rows[0]);x.fillText(shortGod(c.diGods[p]),cols[2],rows[0]);
-x.fillText(shortStar(c.tianStar[p]),cols[1],rows[1]);x.fillText(tg[0],cols[2],rows[1]);if(tg[1])x.fillText(tg[1],cols[3],rows[1]);
-x.fillText(shortDoor(c.renDoor[p]),cols[1],rows[2]);x.fillText(dg[0],cols[2],rows[2]);if(dg[1])x.fillText(dg[1],cols[3],rows[2]);
-x.fillStyle='#087f76';x.font='bold 48px sans-serif';
-x.fillText(pin[0],cols[0],rows[1]);if(pin[1])x.fillText(pin[1],cols[0],rows[2]);
+x.fillText(shortGod(c.godAt[p]),cols[0],rows[0]);
+x.fillText(shortStar(c.tianStar[p]),cols[0],rows[1]);x.fillText(tg[0],cols[1],rows[1]);if(tg[1])x.fillText(tg[1],cols[2],rows[1]);
+x.fillText(shortDoor(c.renDoor[p]),cols[0],rows[2]);x.fillText(dg[0],cols[1],rows[2]);if(dg[1])x.fillText(dg[1],cols[2],rows[2]);
 x.fillStyle='#d81f1e';x.font='bold 44px sans-serif';
-if(mk[0])x.fillText(mk[0],cols[1],rows[3]);if(mk[1])x.fillText(mk[1],cols[2],rows[3]);
+if(mk[0])x.fillText(mk[0],cols[0],rows[3]);if(mk[1])x.fillText(mk[1],cols[1],rows[3]);
 });
 x.save();x.translate(450,590);x.rotate(-0.32);x.fillStyle='rgba(51,71,91,0.16)';x.font='bold 84px sans-serif';x.fillText('泓晧奇門遁甲',0,0);x.restore();
 x.fillStyle='#f07d4f';x.font='bold 30px sans-serif';x.fillText('wanghouhk.com',450,1045);
