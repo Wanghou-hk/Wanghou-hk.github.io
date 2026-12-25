@@ -433,4 +433,14 @@ main p,main li,main h1,main h2,main h3{text-align:left}
 main img.photo{max-width:min(340px,100%)!important;height:auto!important}
 .foot-legal,.privacy-note{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;text-align:left!important;box-sizing:border-box!important}
 @media(max-width:700px){main div[style*="#f4faf9"]{padding:20px!important}main img.photo{width:100%!important;max-width:100%!important}}
+</style><style>/*手機橫向溢出修正 20261225*/
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+main{overflow-x:clip}
+img,video,iframe,table{max-width:100%}
+.ask-board{width:min(480px,100%)!important;max-width:100%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;overflow:hidden!important}
+.ask-cell{min-width:0!important}
+.ask-pgrid{grid-template-columns:.6fr minmax(0,1fr) minmax(0,1fr) .75fr!important;min-width:0}
+.fly-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:min(520px,100%)!important;overflow:hidden}
+.fly-cell{min-width:0!important}
+.review-viewport,.reviews-viewport{overflow:hidden!important;max-width:100%}
 </style></body></html>
