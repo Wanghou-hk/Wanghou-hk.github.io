@@ -453,4 +453,47 @@ img,video,iframe,table{max-width:100%}
 .fly-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:min(520px,100%)!important;overflow:hidden}
 .fly-cell{min-width:0!important}
 .review-viewport,.reviews-viewport{overflow:hidden!important;max-width:100%}
-</style></body></html>
+</style><style>/*好評卡整細+更多內容 20261225*/
+.review-track>div{width:260px!important;height:220px!important;flex:0 0 260px!important;padding:16px!important;justify-content:flex-start!important}
+@media(max-width:700px){.review-track>div{width:240px!important;height:220px!important;flex-basis:240px!important;padding:16px!important}}
+.review-text-clamp{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden!important;text-overflow:ellipsis}
+.review-more-btn{align-self:flex-start;margin-top:6px;padding:2px 0;border:0;background:none;color:#55606e;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer}
+.review-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(38,50,63,.55);box-sizing:border-box}
+.review-modal.open{display:flex}
+.review-modal-box{background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:80vh;overflow:auto;padding:24px;box-sizing:border-box;text-align:left}
+.review-modal-box .rm-stars{color:#f5a623;margin:0 0 10px}
+.review-modal-box .rm-text{font-size:16px;line-height:1.75;margin:0}
+.review-modal-box .rm-author{color:#f07d4f;font-weight:700;margin:14px 0 0}
+.review-modal-close{margin-top:18px;padding:10px 26px;border:1px solid #d8e2ea;border-radius:999px;background:#fff;color:#4a5a6e;font-weight:700;cursor:pointer}
+</style>
+<div class="review-modal" id="reviewModal" role="dialog" aria-modal="true" aria-label="好評全文"><div class="review-modal-box"><p class="rm-stars">★★★★★</p><p class="rm-text"></p><p class="rm-author"></p><button type="button" class="review-modal-close">關閉</button></div></div>
+<script>
+(function(){
+var track=document.querySelector('.review-track');if(!track)return;
+var modal=document.getElementById('reviewModal');
+function closeModal(){modal.classList.remove('open');}
+modal.addEventListener('click',function(e){if(e.target===modal||e.target.closest('.review-modal-close'))closeModal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+track.querySelectorAll(':scope > div').forEach(function(card){
+ var ps=card.querySelectorAll(':scope > p');if(!ps.length)return;
+ var textP=null,author='';
+ ps.forEach(function(p){var t=p.textContent.trim();if(t.indexOf('——')===0)author=t;else if(t!=='★★★★★'&&t!=='Google 評論'&&(!textP||t.length>textP.textContent.trim().length))textP=p;});
+ if(!textP)return;
+ textP.classList.add('review-text-clamp');
+ var full=textP.textContent.trim();
+ requestAnimationFrame(function(){
+  if(textP.scrollHeight<=textP.clientHeight+2&&full.length<=55)return;
+  var btn=document.createElement('button');btn.type='button';btn.className='review-more-btn';btn.textContent='更多內容';
+  btn.addEventListener('click',function(){
+   track.classList.add('review-paused');
+   var pb=document.querySelector('.review-pause-btn');if(pb){pb.setAttribute('aria-pressed','true');pb.textContent='繼續捲動';}
+   modal.querySelector('.rm-text').textContent=full;
+   modal.querySelector('.rm-author').textContent=author;
+   modal.classList.add('open');
+   modal.querySelector('.review-modal-close').focus();
+  });
+  textP.after(btn);
+ });
+});
+})();
+</script></body></html>
