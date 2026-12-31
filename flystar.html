@@ -305,18 +305,20 @@ function gridFor(year){var c=centerStar(year);return CELLS.map(function(cell){va
 var FLYTEXT={1:'人緣同貴人運較旺，適合社交、見客、傾合作；緣份機會多，更加要識得分寸。',2:'留意健康，保持整潔通風，作息飲食規律；身體唔舒服及早就醫，呢個位避免大興土木。',3:'講嘢留三分，重要嘢白紙黑字寫清楚，合作先講明分工，減少誤會。',4:'利讀書、考試、思考同創作，書枱保持整齊，學生同文職人士要善用。',5:'今年要低調小心，呢個位盡量避免大裝修、敲打鑽牆，出行同投資都唔好貪心冒險。',6:'適合爭取表現，做管理、帶團隊較有威信；偏財量力而為，唔好沉迷投機。',7:'睇實荷包，唔好亂借錢做擔保；講嘢小心，用金屬利器唔好心急。',8:'利正職收入、生意同儲蓄，勤力耕耘會有回報，適合定理財計劃、打好基礎。',9:'利喜事、人緣同表現自己，有好機會可以把握；九紫屬火，留意火燭同電器安全。'};
 var currentFlyYear=null;
 function renderFlyText(y){currentFlyYear=y;var t=document.getElementById('flyTextTitle'),u=document.getElementById('flyTextList');if(!t||!u)return;t.textContent=y+' 年流年飛星位置';u.innerHTML=gridFor(y).map(function(c){return '<li><strong>'+c.dir+'・'+c.name+'（'+c.rep+'）</strong>：'+FLYTEXT[c.star]+'</li>'}).join('')}
-var now=hkNow(), year=flyYearAt(now.year,now.month);
-var q=new URLSearchParams(location.search).get('flydate');if(q){var a=q.split('-');year=flyYearAt(+a[0],+a[1])}
+var now=hkNow();
+var q=new URLSearchParams(location.search).get('flydate');if(q){var a=q.split('-');now={year:+a[0],month:+a[1],day:+a[2]||1}}
+var year=flyYearAt(now.year,now.month); /* 預設飛星年：12月1號起下一年，例如2027-12-01預設2028 */
+var flyYears=[year-1,year]; /* 年份掣跟預設年走：2027-12-01轉2027／2028 */
 function render(y){
 renderFlyText(y);
 document.querySelectorAll('.fly-year').forEach(function(el){el.textContent=y});
 document.getElementById('flyGrid').innerHTML=gridFor(y).map(function(c){
 return '<div class="fly-cell'+(c.dir==='中宮'?' fly-center':'')+'" onclick="showFly('+c.star+',\''+c.dir+'\',\''+c.name+'\',\''+c.rep+'\')"><img src="images/'+c.img+'" alt="'+c.name+'公仔" loading="lazy" width="800" height="800" decoding="async"><div class="fly-dir">'+c.dir+'・'+c.name+'</div><div class="fly-rep">'+c.rep+'</div></div>'}).join('');
-[['flyThis',now.year],['flyNext',now.year+1]].forEach(function(b){var el=document.getElementById(b[0]);var on=b[1]===y;el.style.background=on?'var(--orange)':'#fff';el.style.color=on?'#fff':'var(--orange)'});
+[['flyThis',flyYears[0]],['flyNext',flyYears[1]]].forEach(function(b){var el=document.getElementById(b[0]);var on=b[1]===y;el.style.background=on?'var(--orange)':'#fff';el.style.color=on?'#fff':'var(--orange)'});
 }
 var bT=document.getElementById('flyThis'),bN=document.getElementById('flyNext');
-bT.textContent=now.year+'飛星';bN.textContent=(now.year+1)+'飛星';
-bT.onclick=function(){render(now.year)};bN.onclick=function(){render(now.year+1)};
+bT.textContent=flyYears[0]+'飛星';bN.textContent=flyYears[1]+'飛星';
+bT.onclick=function(){render(flyYears[0])};bN.onclick=function(){render(flyYears[1])};
 render(year);
 window.__flystar={flyYearAt:flyYearAt,centerStar:centerStar,gridFor:gridFor,year:year,renderFlyText:renderFlyText,currentYear:function(){return currentFlyYear}};
 })();
